@@ -1,0 +1,23 @@
+{
+  "name": "masterbaiter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build:wasm": "wasm-pack build crates/ragebait-sim --target web --release --out-dir ../../src/sim/pkg",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run build:wasm && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --experimental-strip-types tests/solve.ts",
+    "deploy": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && docker build --target dist --output dist . && npx --yes wrangler deploy --config deploy/wrangler.jsonc"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "playwright": "^1.65.1",
+    "typescript": "^5.7.0",
+    "vite": "^6.2.0"
+  },
+  "dependencies": {
+    "three": "0.159.0"
+  }
+}

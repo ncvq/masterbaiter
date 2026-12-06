@@ -1,0 +1,7 @@
+// Manual Cloudflare deploy (npm run deploy): serves dist/ as static files. Kept out of the repo root on purpose:
+// the Cloudflare project connected to GitHub reads a root wrangler config, and this must not change that build.
+{
+  "name": "masterbaiter",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "../dist" }
+}
